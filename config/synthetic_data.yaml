@@ -1,0 +1,68 @@
+# Configuration for synthetic data generation
+
+airsim:
+  vehicle_name: 'BlueROV2'
+  camera_name: 'front_center'
+  segmentation_camera: 'front_center_seg'
+
+capture:
+  num_samples: 1000
+  image_size: [640, 640]
+  depth_range: [1, 50]  # meters
+  altitude_range: [1, 10]  # meters above seafloor
+
+randomization:
+  lighting:
+    intensity_range: [0.1, 2.0]
+    color_temperature_range: [3000, 8000]  # Kelvin
+    
+  water:
+    turbidity_range: [0.1, 5.0]  # NTU (Nephelometric Turbidity Units)
+    visibility_range: [5, 50]    # meters
+    
+  seafloor:
+    materials: ['sand', 'rock', 'silt', 'coral', 'mud']
+    texture_scale_range: [0.5, 2.0]
+    roughness_range: [0.1, 0.9]
+    
+  cable:
+    materials: ['black', 'gray', 'brown', 'green']
+    diameters: [0.1, 0.15, 0.2, 0.25, 0.3]  # meters
+    burial_depths: [0.0, 0.05, 0.1, 0.15, 0.2]  # meters (0 = surface)
+    weathering_levels: [0.0, 0.2, 0.4, 0.6, 0.8]  # 0 = new, 1 = heavily weathered
+    
+  marine_growth:
+    coverage_range: [0.0, 0.8]  # percentage of cable covered
+    types: ['algae', 'barnacles', 'coral', 'sponges']
+    
+  debris:
+    density_range: [0.0, 0.3]  # objects per square meter
+    types: ['rocks', 'shells', 'marine_debris', 'vegetation']
+
+output:
+  base_dir: 'data/synthetic'
+  formats: ['coco', 'yolo']
+  save_depth: true
+  save_segmentation: true
+  save_metadata: true
+  
+dataset:
+  train_split: 0.7
+  val_split: 0.2
+  test_split: 0.1
+  
+  augmentation:
+    enable: true
+    horizontal_flip: 0.5
+    rotation_range: [-10, 10]  # degrees
+    brightness_range: [0.8, 1.2]
+    contrast_range: [0.8, 1.2]
+    saturation_range: [0.8, 1.2]
+    hue_range: [-0.1, 0.1]
+    noise_variance: 0.01
+
+quality_control:
+  min_cable_area: 100  # pixels
+  min_cable_length: 50  # pixels
+  max_occlusion: 0.5   # percentage
+  min_contrast: 0.2    # minimum contrast ratio

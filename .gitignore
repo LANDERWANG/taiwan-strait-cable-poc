@@ -1,0 +1,75 @@
+# Build artifacts
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ROS2
+*.bag
+*.db3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Data files
+data/synthetic/session_*/
+data/models/*.pt
+data/models/*.onnx
+data/calibration/*.yaml
+
+# Docker volumes
+docker/volumes/
+
+# Temporary files
+*.tmp
+*.log
+/tmp/
+*.pid
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large datasets
+*.bag
+*.mcap
+*.rosbag2
+
+# Credentials
+secrets/
+*.key
+*.pem
+config/credentials.yaml
+
+# AI/ML artifacts
+*.pth
+*.ckpt
+wandb/
+tensorboard_logs/
+
+# UE5/AirSim
+Binaries/
+Intermediate/
+Saved/
+Content/
+*.uproject
+settings.json
+
+# Documentation build
+_build/
+site/

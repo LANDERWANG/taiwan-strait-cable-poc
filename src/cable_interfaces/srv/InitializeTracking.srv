@@ -1,0 +1,6 @@
+# Initialize cable tracking
+geometry_msgs/PoseStamped initial_cable_pose
+float32 search_radius
+---
+bool success
+string message

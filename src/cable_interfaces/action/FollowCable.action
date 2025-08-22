@@ -1,0 +1,22 @@
+# Goal
+geometry_msgs/PoseStamped start_pose
+float32 follow_distance
+float32 max_cross_track_error
+float32 target_speed
+
+---
+
+# Result
+bool success
+float32 distance_traveled
+builtin_interfaces/Duration duration
+string message
+
+---
+
+# Feedback
+geometry_msgs/PoseStamped current_pose
+float32 cross_track_error
+float32 current_speed
+cable_interfaces/CableDetection detection
+cable_interfaces/NavigationStatus status

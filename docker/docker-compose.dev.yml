@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  cable_poc_dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+    container_name: cable_poc_dev
+    privileged: true
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ../:/workspace:rw
+      - ~/.ssh:/root/.ssh:ro
+      - ~/Documents/AirSim:/root/Documents/AirSim:rw
+      - /dev:/dev:rw
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    runtime: nvidia  # Enable GPU access
+    
+  cable_poc_prod:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.prod
+    container_name: cable_poc_prod
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      - ROS_DOMAIN_ID=42
+    volumes:
+      - ../config:/workspace/config:ro
+      - ../data:/workspace/data:rw
+      - /dev:/dev:rw
+    working_dir: /workspace
+    command: >
+      bash -c "
+        source /opt/ros/jazzy/setup.bash &&
+        source install/setup.bash &&
+        ros2 launch cable_tracking_bringup full_simulation.launch.py
+      "
+
+  rviz:
+    image: osrf/ros:jazzy-desktop-full
+    container_name: cable_poc_rviz
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ../config/rviz:/workspace/config/rviz:ro
+    working_dir: /workspace
+    command: >
+      bash -c "
+        source /opt/ros/jazzy/setup.bash &&
+        rviz2 -d config/rviz/cable_tracking.rviz
+      "
+    depends_on:
+      - cable_poc_dev

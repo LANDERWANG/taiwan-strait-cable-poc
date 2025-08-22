@@ -1,0 +1,7 @@
+# Placeholder model file
+# Replace with actual trained model
+model_type: cable_segmentation
+version: 1.0.0
+input_size: [640, 640]
+classes: [background, cable]
+
